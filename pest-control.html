@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Pest Control — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── PEST CONTROL PAGE STYLES ── */
+
+        .pest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .pest-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .pest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        /* Coloured card top with icon and heading */
+        .pest-top {
+            padding: 22px;
+            text-align: center;
+            color: white;
+        }
+        .pest-top .pest-emoji { font-size: 44px; display: block; margin-bottom: 8px; }
+        .pest-top h3 { color: white; font-size: 18px; }
+
+        /* Different colour for each card */
+        .pc-neem     { background-color: #2d5a36; }
+        .pc-garlic   { background-color: #6d4c41; }
+        .pc-soap     { background-color: #1565c0; }
+        .pc-rotation { background-color: #4a148c; }
+
+        /* Card body text */
+        .pest-body {
+            padding: 20px;
+            background-color: white;
+        }
+        .pest-body > p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 14px;
+            line-height: 1.65;
+        }
+        .pest-body h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #3a7d44;
+            margin-bottom: 8px;
+        }
+        .pest-body ol {
+            padding-left: 18px;
+            margin-bottom: 12px;
+        }
+        .pest-body ol li {
+            font-size: 13px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        /* Effectiveness bar */
+        .eff-wrap { margin: 12px 0; }
+        .eff-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        .eff-track {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .eff-fill {
+            height: 100%;
+            background-color: #3a7d44;
+            border-radius: 10px;
+            /* width is set inline on each card */
+        }
+
+        /* Target pest chips */
+        .pest-targets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .pest-targets span {
+            background-color: #f0f7f1;
+            border: 1px solid #a8cbb0;
+            color: #3a7d44;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* IPM ladder section */
+        .ipm-list { max-width: 620px; }
+        .ipm-step {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .ipm-step:last-child { border-bottom: none; }
+        .ipm-num {
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c0d8c5;
+            min-width: 36px;
+            flex-shrink: 0;
+        }
+        .ipm-step h4 { font-size: 15px; color: #3a7d44; margin-bottom: 4px; }
+        .ipm-step p  { font-size: 13px; color: #666; }
+
+        /* Safety tips grid */
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+        .safety-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .safety-card .s-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+        .safety-card h4 { font-size: 14px; margin-bottom: 6px; }
+        .safety-card p  { font-size: 13px; color: #666; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"        >Fertilizers</a></li>
+            <li><a href="composting.html"         >Composting</a></li>
+            <li><a href="pest-control.html" class="active">Pest Control</a></li>
+            <li><a href="tips.html"               >Tips</a></li>
+            <li><a href="suggestion.html"         >Suggestion</a></li>
+            <li><a href="contact.html"            >Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <span class="tag">🐛 Natural Pest Control</span>
+    <h1>Defend Without Chemicals</h1>
+    <p>Safe, effective methods to protect your crops using nature's own tools — good for people, pollinators, and the planet.</p>
+</div>
+
+
+<!-- PEST METHOD CARDS -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">🛡 Four Natural Methods</span>
+        <h2 class="section-heading">Chemical-Free Solutions</h2>
+        <p class="section-sub">
+            Each card shows how to prepare the spray, step-by-step usage,
+            and which pests it works on.
+        </p>
+
+        <div class="pest-grid">
+
+            <!-- CARD 1: NEEM OIL -->
+            <div class="pest-card fade-in">
+                <div class="pest-top pc-neem">
+                    <span class="pest-emoji">🌿</span>
+                    <h3>Neem Oil Spray</h3>
+                </div>
+                <div class="pest-body">
+                    <p>
+                        Neem oil disrupts insect hormones and stops them from
+                        feeding, moulting, and reproducing. Extracted from
+                        neem seeds — the gold standard of organic pest control.
+                    </p>
+
+                    <!-- Effectiveness bar: shows % visually -->
+                    <div class="eff-wrap">
+                        <div class="eff-label">
+                            <span>Effectiveness</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="eff-track">
+                            <div class="eff-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <h4>How to Prepare &amp; Use</h4>
+                    <ol>
+                        <li>Mix 2–3 ml neem oil in 1 litre warm water</li>
+                        <li>Add 2 drops of liquid soap as emulsifier</li>
+                        <li>Shake well and pour into a spray bottle</li>
+                        <li>Spray on both sides of leaves at dusk</li>
+                        <li>Repeat every 7–10 days or after rain</li>
+                    </ol>
+
+                    <h4>Controls These Pests</h4>
+                    <div class="pest-targets">
+                        <span>Aphids</span>
+                        <span>Whitefly</span>
+                        <span>Spider Mites</span>
+                        <span>Caterpillars</span>
+                        <span>Fungal Disease</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CARD 2: GARLIC & CHILI -->
+            <div class="pest-card fade-in">
+                <div class="pest-top pc-garlic">
+                    <span class="pest-emoji">🧄</span>
+                    <h3>Garlic &amp; Chili Spray</h3>
+                </div>
+                <div class="pest-body">
+                    <p>
+                        Allicin from garlic and capsaicin from chili are powerful
+                        natural repellents. They burn and deter soft-bodied insects
+                        on contact and keep crawlers away.
+                    </p>
+                    <div class="eff-wrap">
+                        <div class="eff-label"><span>Effectiveness</span><span>75%</span></div>
+                        <div class="eff-track"><div class="eff-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <h4>How to Prepare &amp; Use</h4>
+                    <ol>
+                        <li>Blend 10 garlic cloves + 10 dried chilies</li>
+                        <li>Add to 500 ml water, blend for 2 minutes</li>
+                        <li>Strain the mixture through a cloth</li>
+                        <li>Dilute 1 part extract with 4 parts water</li>
+                        <li>Add a few drops of liquid soap</li>
+                        <li>Spray in the morning every 5–7 days</li>
+                    </ol>
+                    <h4>Controls These Pests</h4>
+                    <div class="pest-targets">
+                        <span>Beetles</span>
+                        <span>Caterpillars</span>
+                        <span>Ants</span>
+                        <span>Slugs</span>
+                        <span>Thrips</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CARD 3: SOAP WATER -->
+            <div class="pest-card fade-in">
+                <div class="pest-top pc-soap">
+                    <span class="pest-emoji">🫧</span>
+                    <h3>Soap Water Spray</h3>
+                </div>
+                <div class="pest-body">
+                    <p>
+                        Soap breaks down the outer cell membrane of soft-bodied
+                        insects on contact, killing them quickly. Completely safe
+                        for humans, pets, and helpful insects like bees.
+                    </p>
+                    <div class="eff-wrap">
+                        <div class="eff-label"><span>Effectiveness</span><span>70%</span></div>
+                        <div class="eff-track"><div class="eff-fill" style="width: 70%;"></div></div>
+                    </div>
+                    <h4>How to Prepare &amp; Use</h4>
+                    <ol>
+                        <li>Mix 1 tablespoon pure castile soap in 1 litre water</li>
+                        <li>Do NOT use soap with dyes or fragrance</li>
+                        <li>Test on 1 leaf first — wait 24 hours</li>
+                        <li>Spray directly onto pests</li>
+                        <li>Rinse the plant with clean water after 2 hours</li>
+                        <li>Repeat every 4–7 days as needed</li>
+                    </ol>
+                    <h4>Controls These Pests</h4>
+                    <div class="pest-targets">
+                        <span>Aphids</span>
+                        <span>Mealybugs</span>
+                        <span>Scale Insects</span>
+                        <span>Leafhoppers</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CARD 4: CROP ROTATION -->
+            <div class="pest-card fade-in">
+                <div class="pest-top pc-rotation">
+                    <span class="pest-emoji">🔄</span>
+                    <h3>Crop Rotation</h3>
+                </div>
+                <div class="pest-body">
+                    <p>
+                        Moving crop families to different beds each season breaks
+                        pest cycles. Pests expecting a specific plant find nothing
+                        to feed on the following season.
+                    </p>
+                    <div class="eff-wrap">
+                        <div class="eff-label"><span>Long-term Effectiveness</span><span>95%</span></div>
+                        <div class="eff-track"><div class="eff-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <h4>How to Do It</h4>
+                    <ol>
+                        <li>Group crops: Nightshades, Legumes, Roots, Brassicas</li>
+                        <li>Divide your farm into 4 growing zones</li>
+                        <li>Assign one crop family to each zone</li>
+                        <li>Rotate each family one zone clockwise each year</li>
+                        <li>Never grow same family in same spot within 4 years</li>
+                        <li>Write down your rotation plan each season</li>
+                    </ol>
+                    <h4>Controls These Problems</h4>
+                    <div class="pest-targets">
+                        <span>Nematodes</span>
+                        <span>Soil Fungi</span>
+                        <span>Root Rot</span>
+                        <span>Late Blight</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- End pest-grid -->
+
+    </div>
+</section>
+
+
+<!-- IPM LADDER SECTION -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">📋 Strategy Order</span>
+        <h2 class="section-heading">Integrated Pest Management</h2>
+        <p class="section-sub">
+            Always start with the least invasive method.
+            Only escalate if lower steps do not work.
+        </p>
+
+        <!-- IPM Steps as a numbered list -->
+        <div class="ipm-list fade-in">
+
+            <div class="ipm-step">
+                <span class="ipm-num">1</span>
+                <div>
+                    <h4>Prevention First</h4>
+                    <p>Choose resistant varieties, maintain healthy soil, and practice crop rotation to make plants naturally resilient to pests.</p>
+                </div>
+            </div>
+
+            <div class="ipm-step">
+                <span class="ipm-num">2</span>
+                <div>
+                    <h4>Monitor Regularly</h4>
+                    <p>Walk your fields every week. Count pests. Only take action when populations reach a level that could actually damage the crop.</p>
+                </div>
+            </div>
+
+            <div class="ipm-step">
+                <span class="ipm-num">3</span>
+                <div>
+                    <h4>Biological Controls</h4>
+                    <p>Attract natural predators — ladybugs eat aphids, lacewings eat mites, parasitic wasps control caterpillars.</p>
+                </div>
+            </div>
+
+            <div class="ipm-step">
+                <span class="ipm-num">4</span>
+                <div>
+                    <h4>Physical Barriers</h4>
+                    <p>Use row covers, sticky traps, copper tape for slugs, and netting to physically block pests from reaching crops.</p>
+                </div>
+            </div>
+
+            <div class="ipm-step">
+                <span class="ipm-num">5</span>
+                <div>
+                    <h4>Organic Sprays (Last Resort)</h4>
+                    <p>Apply neem oil, soap water, or garlic spray only when steps 1–4 prove insufficient. Target affected areas only.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SAFETY TIPS SECTION -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">⚠️ Safety Guidelines</span>
+        <h2 class="section-heading">Stay Safe While Spraying</h2>
+        <p class="section-sub">Even natural sprays need careful handling. Follow these four rules.</p>
+
+        <div class="safety-grid fade-in">
+
+            <div class="safety-card">
+                <span class="s-icon">⏰</span>
+                <h4>Spray at the Right Time</h4>
+                <p>Always spray in early morning or evening to protect bees, avoid leaf burn, and improve absorption.</p>
+            </div>
+
+            <div class="safety-card">
+                <span class="s-icon">🧤</span>
+                <h4>Wear Protection</h4>
+                <p>Use gloves and eye protection when handling concentrated neem oil or chili extracts — they can irritate skin.</p>
+            </div>
+
+            <div class="safety-card">
+                <span class="s-icon">🌬️</span>
+                <h4>Spray on Calm Days</h4>
+                <p>Only spray when there is no wind. Drift wastes product and can harm non-target beneficial insects nearby.</p>
+            </div>
+
+            <div class="safety-card">
+                <span class="s-icon">🍎</span>
+                <h4>Stop Before Harvest</h4>
+                <p>Stop all spraying at least 7 days before harvest to ensure your produce is completely safe to eat.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

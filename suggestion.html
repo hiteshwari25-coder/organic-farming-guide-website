@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Suggestion — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── CROP SUGGESTION PAGE STYLES ── */
+
+        /* The main tool card (centred box) */
+        .suggestion-tool {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            padding: 36px 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .tool-title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .tool-title .big-icon { font-size: 52px; display: block; margin-bottom: 10px; }
+        .tool-title h2  { font-size: 24px; margin-bottom: 6px; }
+        .tool-title p   { font-size: 14px; color: #777; }
+
+        /* Select dropdown wrapper (for styling the arrow) */
+        .select-wrap {
+            position: relative;
+        }
+        .select-wrap select {
+            appearance: none;      /* removes default OS-style arrow */
+            padding-right: 40px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        /* Custom dropdown arrow using CSS */
+        .select-wrap::after {
+            content: "▼";
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 12px;
+            pointer-events: none; /* click goes through to select */
+        }
+
+        /* Result box (hidden until JS shows it) */
+        #suggestResult {
+            display: none;     /* JS sets this to "block" when showing result */
+            margin-top: 24px;
+        }
+
+        /* The result card that JS builds */
+        .sr-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Green header bar inside result */
+        .sr-header {
+            background: linear-gradient(135deg, #3a7d44, #3a7d44);
+            color: white;
+            padding: 20px 22px;
+        }
+        .sr-header h3 { color: white; font-size: 20px; margin-bottom: 6px; }
+        .sr-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+        .sr-meta span {
+            font-size: 13px;
+            background: rgba(255,255,255,0.15);
+            padding: 3px 12px;
+            border-radius: 20px;
+            color: #ccffcc;
+        }
+
+        /* Two cards side by side */
+        .sr-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        /* Each recommendation card */
+        .sr-card {
+            padding: 20px 22px;
+            background-color: white;
+        }
+        .sr-card:first-child {
+            border-right: 1px solid #eee;
+            border-top: 3px solid #3a7d44;
+        }
+        .sr-card:last-child {
+            border-top: 3px solid #5c6bc0;
+        }
+
+        .sr-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .sr-card-name {
+            font-family: 'Merriweather', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #3a7d44;
+            margin-bottom: 10px;
+        }
+        .sr-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.65;
+        }
+
+        /* ── CROP GALLERY ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 14px;
+        }
+
+        /* Each gallery item is clickable */
+        .gallery-item {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none; /* prevents text selection on click */
+        }
+        .gallery-item:hover {
+            border-color: #3a7d44;
+            background-color: #f1f8e9;
+            transform: translateY(-3px);
+        }
+
+        /* Highlighted when selected */
+        .gallery-item.selected {
+            border-color: #3a7d44;
+            background-color: #f0f7f1;
+        }
+
+        .gallery-item .crop-icon { font-size: 32px; display: block; margin-bottom: 6px; }
+        .gallery-item .crop-name { font-size: 13px; font-weight: 600; color: #3a7d44; }
+
+        /* How it works section */
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+        .how-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .how-card .icon { font-size: 28px; margin-bottom: 8px; display: block; }
+        .how-card h4 { font-size: 14px; margin-bottom: 6px; }
+        .how-card p  { font-size: 13px; color: #666; }
+
+        @media (max-width: 600px) {
+            .sr-body { grid-template-columns: 1fr; }
+            .sr-card:first-child { border-right: none; border-bottom: 1px solid #eee; }
+            .suggestion-tool { padding: 24px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"        >Fertilizers</a></li>
+            <li><a href="composting.html"         >Composting</a></li>
+            <li><a href="pest-control.html"       >Pest Control</a></li>
+            <li><a href="tips.html"               >Tips</a></li>
+            <li><a href="suggestion.html"  class="active">Suggestion</a></li>
+            <li><a href="contact.html"            >Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <span class="tag">🧠 Smart Crop Suggestion</span>
+    <h1>What Should I Use?</h1>
+    <p>Select your crop and instantly get the right organic fertilizer and natural pesticide recommendation for it.</p>
+</div>
+
+
+<!-- MAIN SUGGESTION TOOL SECTION -->
+<section class="section">
+    <div class="container">
+
+        <!--
+            THE SUGGESTION TOOL
+            This card contains:
+            1. A dropdown (select element)
+            2. A button
+            3. A result box (shown by JS)
+        -->
+        <div class="suggestion-tool fade-in">
+
+            <div class="tool-title">
+                <span class="big-icon">🌾</span>
+                <h2>Crop Suggestion Tool</h2>
+                <p>
+                    Choose a crop from the list below, then click
+                    <strong>Get Recommendation</strong> to see what fertilizer
+                    and pesticide is best for that crop.
+                </p>
+            </div>
+
+            <!-- DROPDOWN (select element) -->
+            <div class="form-group">
+                <label for="cropSelect">Select Your Crop</label>
+                <div class="select-wrap">
+                    <!--
+                        The value of each option matches a key in
+                        the cropInfo object in script.js
+                        e.g. value="tomato" → cropInfo["tomato"]
+                    -->
+                    <select id="cropSelect">
+                        <option value="">— Choose a crop —</option>
+                        <option value="rice">   🌾  Rice</option>
+                        <option value="wheat">  🌿  Wheat</option>
+                        <option value="tomato"> 🍅  Tomato</option>
+                        <option value="potato"> 🥔  Potato</option>
+                        <option value="onion">  🧅  Onion</option>
+                        <option value="maize">  🌽  Maize / Corn</option>
+                        <option value="brinjal"> 🍆  Brinjal / Eggplant</option>
+                        <option value="cotton"> 🌸  Cotton</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BUTTON — JS listens for click on this -->
+            <button
+                id="suggestBtn"
+                class="btn btn-green btn-full"
+                style="font-size: 16px; padding: 14px;">
+                🌱 Get Recommendation
+            </button>
+
+            <!--
+                RESULT BOX
+                Starts hidden (display: none in CSS).
+                When button is clicked, script.js fills this
+                div with HTML and sets display to "block".
+            -->
+            <div id="suggestResult"></div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CROP GALLERY SECTION --><!-- Clicking a gallery item pre-fills the dropdown -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">🖼️ Quick Select Gallery</span>
+        <h2 class="section-heading">Or Pick from the Gallery</h2>
+        <p class="section-sub">
+            Click any crop image to automatically select it and
+            get the recommendation instantly!
+        </p>
+
+        <div class="gallery-grid fade-in">
+
+            <!--
+                Each item calls quickPick() from script.js.
+                First argument = crop value (must match the select option value).
+                Second argument = "this" = reference to the clicked element.
+            -->
+            <div class="gallery-item" onclick="quickPick('rice', this)">
+                <span class="crop-icon">🌾</span>
+                <span class="crop-name">Rice</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('wheat', this)">
+                <span class="crop-icon">🌿</span>
+                <span class="crop-name">Wheat</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('tomato', this)">
+                <span class="crop-icon">🍅</span>
+                <span class="crop-name">Tomato</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('potato', this)">
+                <span class="crop-icon">🥔</span>
+                <span class="crop-name">Potato</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('onion', this)">
+                <span class="crop-icon">🧅</span>
+                <span class="crop-name">Onion</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('maize', this)">
+                <span class="crop-icon">🌽</span>
+                <span class="crop-name">Maize</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('brinjal', this)">
+                <span class="crop-icon">🍆</span>
+                <span class="crop-name">Brinjal</span>
+            </div>
+
+            <div class="gallery-item" onclick="quickPick('cotton', this)">
+                <span class="crop-icon">🌸</span>
+                <span class="crop-name">Cotton</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS SECTION -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">ℹ️ How It Works</span>
+        <h2 class="section-heading">Behind the Recommendation</h2>
+        <p class="section-sub">The suggestions are based on established organic farming research and ICAR guidelines.</p>
+
+        <div class="how-grid fade-in">
+
+            <div class="how-card">
+                <span class="icon">🔬</span>
+                <h4>Research-Based</h4>
+                <p>Every recommendation comes from peer-reviewed agricultural research and Indian ICAR guidelines for organic farming.</p>
+            </div>
+
+            <div class="how-card">
+                <span class="icon">🌱</span>
+                <h4>100% Organic</h4>
+                <p>All suggested fertilizers and pesticides are fully organic — no synthetic chemicals, safe for soil, water, and family.</p>
+            </div>
+
+            <div class="how-card">
+                <span class="icon">🇮🳳</span>
+                <h4>India-Focused</h4>
+                <p>Recommendations consider Indian climate zones and locally available organic inputs for practical, real-world use.</p>
+            </div>
+
+            <div class="how-card">
+                <span class="icon">📝</span>
+                <h4>Actionable Advice</h4>
+                <p>Each suggestion includes specific quantities, timing, and preparation steps so you can act on it immediately.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

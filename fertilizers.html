@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Fertilizers — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── FERTILIZER CARD STYLES ── */
+
+        /* Grid of 2 columns on desktop */
+        .fert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Each fertilizer card */
+        .fert-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .fert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        /* Coloured top header of each card */
+        .fert-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: white;
+        }
+        .fert-header h3 { color: white; font-size: 18px; }
+        .fert-icon      { font-size: 32px; }
+
+        /* Different background colours for each card */
+        .bg-compost    { background-color: #2d5a36; }
+        .bg-vermi      { background-color: #5d4037; }
+        .bg-cowdung    { background-color: #6d4c41; }
+        .bg-greenmanure{ background-color: #2d5a36; }
+
+        /* Card body content */
+        .fert-body {
+            padding: 20px;
+        }
+        .fert-body p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.65;
+        }
+
+        /* Hidden extra content — JS shows/hides this */
+        .fert-extra {
+            display: none;  /* hidden by default */
+            margin-bottom: 12px;
+        }
+        .fert-extra h4 {
+            font-size: 14px;
+            color: #3a7d44;
+            margin: 10px 0 6px;
+        }
+        .fert-extra ul {
+            list-style: none;
+            padding: 0;
+        }
+        .fert-extra ul li {
+            font-size: 13px;
+            color: #555;
+            padding: 4px 0;
+        }
+
+        /* Read More button */
+        .btn-more {
+            background: none;
+            border: 2px solid #a8cbb0;
+            color: #3a7d44;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 5px;
+        }
+        .btn-more:hover {
+            background-color: #f0f7f1;
+        }
+
+        /* Comparison table */
+        .table-wrap {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .comp-table th {
+            background-color: #3a7d44;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .comp-table td {
+            padding: 11px 16px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+        .comp-table tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+        .comp-table tr:hover td {
+            background-color: #f0f7f1;
+        }
+
+        @media (max-width: 600px) {
+            .comp-table { font-size: 12px; }
+            .comp-table th, .comp-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR (same on all pages — only "active" link changes) -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"  class="active">Fertilizers</a></li>
+            <li><a href="composting.html"         >Composting</a></li>
+            <li><a href="pest-control.html"       >Pest Control</a></li>
+            <li><a href="tips.html"               >Tips</a></li>
+            <li><a href="suggestion.html"         >Suggestion</a></li>
+            <li><a href="contact.html"            >Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<!-- PAGE HEADER BANNER -->
+<div class="page-header">
+    <span class="tag">🌾 Organic Fertilizers</span>
+    <h1>Feed Your Soil Naturally</h1>
+    <p>
+        Organic fertilizers improve soil health, feed beneficial microbes,
+        and release nutrients slowly — everything a healthy plant needs.
+    </p>
+</div>
+
+
+<!-- FERTILIZER CARDS SECTION -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">🃏 The Four Main Types</span>
+        <h2 class="section-heading">Natural Fertilizers Explained</h2>
+        <p class="section-sub">
+            Click "Read More" on any card to see detailed benefits and how to use each fertilizer.
+        </p>
+
+        <div class="fert-grid">
+
+            <!-- CARD 1: COMPOST -->
+            <!-- onclick="toggleMore('id', this)" — calls function in script.js -->
+            <div class="fert-card fade-in">
+                <div class="fert-header bg-compost">
+                    <span class="fert-icon">🍂</span>
+                    <h3>Compost</h3>
+                </div>
+                <div class="fert-body">
+                    <p>
+                        Compost is decomposed organic matter made from kitchen scraps,
+                        dry leaves, and plant waste. It is the most balanced and
+                        cost-effective natural fertilizer available to any farmer.
+                    </p>
+
+                    <!-- Hidden content — shown by JS when Read More is clicked -->
+                    <div class="fert-extra" id="extra-compost">
+                        <h4>Key Benefits</h4>
+                        <ul>
+                            <li>✅ Improves soil water retention</li>
+                            <li>✅ Adds essential nutrients (N, P, K)</li>
+                            <li>✅ Encourages earthworm activity</li>
+                            <li>✅ Suppresses soil diseases</li>
+                            <li>✅ Completely free to make at home</li>
+                        </ul>
+                        <h4>How to Apply</h4>
+                        <ul>
+                            <li>📏 Spread 2–4 inches on garden beds</li>
+                            <li>🕐 Use compost that is 3+ months old</li>
+                            <li>💧 Water the soil after applying</li>
+                        </ul>
+                        <div class="tip-box">
+                            💡 <strong>Tip:</strong> Layer green waste + brown waste + soil
+                            in a pit or heap. Turn it monthly and keep it moist.
+                        </div>
+                    </div>
+
+                    <!-- Button calls toggleMore() from script.js -->
+                    <button class="btn-more" onclick="toggleMore('extra-compost', this)">
+                        Read More ▼
+                    </button>
+                </div>
+            </div>
+            <!-- End card 1 -->
+
+
+            <!-- CARD 2: VERMICOMPOST -->
+            <div class="fert-card fade-in">
+                <div class="fert-header bg-vermi">
+                    <span class="fert-icon">🪱</span>
+                    <h3>Vermicompost</h3>
+                </div>
+                <div class="fert-body">
+                    <p>
+                        Vermicompost is produced by earthworms breaking down organic
+                        waste. The resulting castings are packed with nutrients and
+                        beneficial microorganisms that plants love.
+                    </p>
+                    <div class="fert-extra" id="extra-vermi">
+                        <h4>Key Benefits</h4>
+                        <ul>
+                            <li>✅ Contains 5× more nitrogen than regular soil</li>
+                            <li>✅ Improves root development</li>
+                            <li>✅ Better seed germination rates</li>
+                            <li>✅ Reduces soil acidity naturally</li>
+                            <li>✅ Boosts plant resistance to pests</li>
+                        </ul>
+                        <h4>How to Apply</h4>
+                        <ul>
+                            <li>📏 Mix 20–30% into planting soil</li>
+                            <li>🌱 Use as top-dressing for established plants</li>
+                            <li>💧 Make "worm tea" for foliar spray</li>
+                        </ul>
+                        <div class="tip-box">
+                            💡 <strong>Tip:</strong> Red wiggler worms (Eisenia fetida)
+                            are best for vermicomposting — they process waste 2× faster.
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleMore('extra-vermi', this)">
+                        Read More ▼
+                    </button>
+                </div>
+            </div>
+            <!-- End card 2 -->
+
+
+            <!-- CARD 3: COW DUNG MANURE -->
+            <div class="fert-card fade-in">
+                <div class="fert-header bg-cowdung">
+                    <span class="fert-icon">🐄</span>
+                    <h3>Cow Dung Manure</h3>
+                </div>
+                <div class="fert-body">
+                    <p>
+                        Aged cow dung is one of the oldest and most trusted organic
+                        fertilizers. It provides balanced nutrients and greatly
+                        improves the texture of both clay and sandy soils.
+                    </p>
+                    <div class="fert-extra" id="extra-cowdung">
+                        <h4>Key Benefits</h4>
+                        <ul>
+                            <li>✅ Rich in nitrogen, phosphorus, potassium</li>
+                            <li>✅ Introduces billions of beneficial bacteria</li>
+                            <li>✅ Improves drainage in clay soils</li>
+                            <li>✅ Very affordable and widely available</li>
+                            <li>✅ Slow-release nutrients over months</li>
+                        </ul>
+                        <h4>How to Apply</h4>
+                        <ul>
+                            <li>📏 Apply 10–15 tonnes per hectare</li>
+                            <li>⏳ Always use well-aged manure (3+ months)</li>
+                            <li>🚫 Never apply fresh — it burns roots</li>
+                        </ul>
+                        <div class="tip-box">
+                            💡 <strong>Tip:</strong> Mix 1 part cow dung slurry with
+                            5 parts water for a liquid fertilizer. Apply around plant
+                            base every 2 weeks.
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleMore('extra-cowdung', this)">
+                        Read More ▼
+                    </button>
+                </div>
+            </div>
+            <!-- End card 3 -->
+
+
+            <!-- CARD 4: GREEN MANURE -->
+            <div class="fert-card fade-in">
+                <div class="fert-header bg-greenmanure">
+                    <span class="fert-icon">🌿</span>
+                    <h3>Green Manure</h3>
+                </div>
+                <div class="fert-body">
+                    <p>
+                        Growing crops like clover or dhaincha and ploughing them
+                        back into the soil while still green. This adds fresh organic
+                        matter and fixes nitrogen from the air into the soil.
+                    </p>
+                    <div class="fert-extra" id="extra-green">
+                        <h4>Key Benefits</h4>
+                        <ul>
+                            <li>✅ Legumes fix 100–300 kg nitrogen/ha from air</li>
+                            <li>✅ Prevents soil erosion between crops</li>
+                            <li>✅ Suppresses weed growth naturally</li>
+                            <li>✅ Adds organic matter at almost zero cost</li>
+                            <li>✅ Improves soil aeration and structure</li>
+                        </ul>
+                        <h4>Best Cover Crops</h4>
+                        <ul>
+                            <li>🌿 Dhaincha — fastest N-fixer for paddy</li>
+                            <li>🟡 Mustard — great for wheat rotations</li>
+                            <li>🫘 Cowpea — drought-tolerant, multi-use</li>
+                        </ul>
+                        <div class="tip-box">
+                            💡 <strong>Tip:</strong> Incorporate green manure 3–4 weeks
+                            before planting your main crop. Chop finely for faster
+                            decomposition.
+                        </div>
+                    </div>
+                    <button class="btn-more" onclick="toggleMore('extra-green', this)">
+                        Read More ▼
+                    </button>
+                </div>
+            </div>
+            <!-- End card 4 -->
+
+        </div>
+        <!-- End fert-grid -->
+
+    </div>
+</section>
+
+
+<!-- COMPARISON TABLE SECTION -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">📊 Side-by-Side Comparison</span>
+        <h2 class="section-heading">Quick Reference Table</h2>
+        <p class="section-sub">Compare all four fertilizers at a glance.</p>
+
+        <!-- Wrap table in a div so rounded corners work on mobile too -->
+        <div class="table-wrap fade-in">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>Fertilizer</th>
+                        <th>Main Nutrients</th>
+                        <th>Cost</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🍂 Compost</td>
+                        <td>N, P, K + micronutrients</td>
+                        <td>Free (DIY)</td>
+                        <td>All crops, soil building</td>
+                    </tr>
+                    <tr>
+                        <td>🪱 Vermicompost</td>
+                        <td>High N, P, K + hormones</td>
+                        <td>Low – Medium</td>
+                        <td>Vegetables, seedlings</td>
+                    </tr>
+                    <tr>
+                        <td>🐄 Cow Dung Manure</td>
+                        <td>Balanced N, P, K</td>
+                        <td>Very Low</td>
+                        <td>Field crops, soil texture</td>
+                    </tr>
+                    <tr>
+                        <td>🌿 Green Manure</td>
+                        <td>Mainly Nitrogen</td>
+                        <td>Minimal (seeds only)</td>
+                        <td>Paddy, wheat, rotation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

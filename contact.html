@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── CONTACT PAGE STYLES ── */
+
+        /* Two-column layout: about on left, form on right */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* About section (left column) */
+        .about-box h2 { font-size: 28px; margin: 12px 0 16px; }
+        .about-box p  { font-size: 14px; color: #555; margin-bottom: 14px; line-height: 1.75; }
+
+        /* Stats row below about text */
+        .stat-chips {
+            display: flex;
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-chip { text-align: center; }
+        .stat-chip .num {
+            font-family: 'Merriweather', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #3a7d44;
+            display: block;
+        }
+        .stat-chip .lbl { font-size: 12px; color: #888; }
+
+        /* Team grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .team-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        /* Coloured initials circle */
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .av-green  { background-color: #c0d8c5; color: #2d5a36; }
+        .av-brown  { background-color: #efebe9; color: #4e342e; }
+        .av-blue   { background-color: #e3f2fd; color: #0d47a1; }
+        .av-purple { background-color: #f3e5f5; color: #4a148c; }
+
+        .team-card h4 { font-size: 13px; margin-bottom: 2px; }
+        .team-card p  { font-size: 12px; color: #888; }
+
+        /* Contact form card (right column) */
+        .contact-form-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .contact-form-box h3 { font-size: 22px; margin-bottom: 5px; }
+        .contact-form-box .sub { font-size: 14px; color: #777; margin-bottom: 22px; }
+
+        /* Contact info cards at bottom */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .info-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-card .icon { font-size: 28px; display: block; margin-bottom: 8px; }
+        .info-card h4 { font-size: 13px; margin-bottom: 6px; }
+        .info-card p  { font-size: 13px; color: #777; }
+
+        @media (max-width: 860px) {
+            .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+            .team-grid      { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"        >Fertilizers</a></li>
+            <li><a href="composting.html"         >Composting</a></li>
+            <li><a href="pest-control.html"       >Pest Control</a></li>
+            <li><a href="tips.html"               >Tips</a></li>
+            <li><a href="suggestion.html"         >Suggestion</a></li>
+            <li><a href="contact.html"      class="active">Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <span class="tag">📬 Contact &amp; About</span>
+    <h1>Get in Touch</h1>
+    <p>Have a question about organic farming? We'd love to help — we reply within 48 hours.</p>
+</div>
+
+
+<!-- CONTACT + ABOUT SECTION -->
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+
+            <!-- LEFT: ABOUT THE PROJECT -->
+            <div class="about-box fade-in">
+
+                <span class="section-label">🌱 About This Project</span>
+                <h2>Rooted in Nature,<br>Built for You</h2>
+
+                <p>
+                    The Organic Farming Guide was created to make sustainable
+                    agriculture accessible to everyone — from first-time gardeners
+                    to experienced farm owners who want to switch away from
+                    synthetic chemicals.
+                </p>
+
+                <p>
+                    Our mission is to share knowledge that helps people grow food
+                    in harmony with nature, producing healthier harvests while
+                    improving soil for future generations.
+                </p>
+
+                <p>
+                    All content is based on established agronomic research,
+                    ICAR guidelines, and practical wisdom from organic farmers
+                    across India.
+                </p>
+
+                <!-- Stats -->
+                <div class="stat-chips">
+                    <div class="stat-chip">
+                        <span class="num">7</span>
+                        <span class="lbl">Pages</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="num">4</span>
+                        <span class="lbl">Fertilizer Types</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="num">8</span>
+                        <span class="lbl">Crop Profiles</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="num">3</span>
+                        <span class="lbl">Compost Methods</span>
+                    </div>
+                </div>
+
+                <!-- Team cards -->
+                <h3 style="font-size: 16px; margin: 22px 0 0;">👥 The Team</h3>
+                <div class="team-grid">
+
+                    <div class="team-card">
+                        <div class="avatar av-green">PK</div>
+                        <div><h4>Priya Kulkarni</h4><p>Organic Agronomist</p></div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="avatar av-brown">RS</div>
+                        <div><h4>Rajan Singh</h4><p>Soil Scientist</p></div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="avatar av-blue">AM</div>
+                        <div><h4>Anita Mehta</h4><p>Horticulturist</p></div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="avatar av-purple">VP</div>
+                        <div><h4>Vikram Patel</h4><p>Web Developer</p></div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- End about box -->
+
+
+            <!-- RIGHT: CONTACT FORM -->
+            <div class="contact-form-box fade-in">
+
+                <h3>Send Us a Message</h3>
+                <p class="sub">Fill in the form — all fields marked with * are required.</p>
+
+                <!--
+                    CONTACT FORM
+                    id="contactForm" — script.js listens for submit on this
+                    novalidate — disables browser's own validation, we use JS instead
+                -->
+                <form id="contactForm" novalidate>
+
+                    <!-- NAME FIELD -->
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="e.g. Priya Sharma"
+                            autocomplete="name">
+                        <!--
+                            error-msg spans start empty.
+                            script.js fills them with error text
+                            when validation fails.
+                        -->
+                        <span class="error-msg" id="nameErr"></span>
+                    </div>
+
+                    <!-- EMAIL FIELD -->
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="e.g. priya@example.com"
+                            autocomplete="email">
+                        <span class="error-msg" id="emailErr"></span>
+                    </div>
+
+                    <!-- SUBJECT FIELD (optional) -->
+                    <div class="form-group">
+                        <label for="subject">Subject (optional)</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            placeholder="e.g. Question about composting">
+                    </div>
+
+                    <!-- MESSAGE TEXTAREA -->
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea
+                            id="message"
+                            rows="5"
+                            placeholder="Ask us anything about organic farming…"></textarea>
+                        <span class="error-msg" id="msgErr"></span>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <!-- type="submit" triggers the form's submit event -->
+                    <button type="submit" class="btn btn-green btn-full" style="font-size: 15px; padding: 13px;">
+                        Send Message 🌿
+                    </button>
+
+                    <!--
+                        SUCCESS MESSAGE
+                        Starts hidden (display: none in CSS).
+                        script.js shows it after successful submission
+                        using: document.getElementById("formSuccess").style.display = "block"
+                    -->
+                    <div class="success-box" id="formSuccess">
+                        🎉 Thank you! Your message has been received.
+                        We'll get back to you within 48 hours.
+                    </div>
+
+                </form>
+
+            </div>
+            <!-- End contact form box -->
+
+        </div>
+        <!-- End contact-layout -->
+
+    </div>
+</section>
+
+
+<!-- CONTACT INFO CARDS SECTION -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">📍 Contact Information</span>
+        <h2 class="section-heading">Other Ways to Reach Us</h2>
+
+        <div class="info-grid fade-in">
+
+            <div class="info-card">
+                <span class="icon">📍</span>
+                <h4>Address</h4>
+                <p>Organic Research Centre<br>Pune, Maharashtra 411001<br>India</p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">📧</span>
+                <h4>Email</h4>
+                <p>hello@organicfarm.guide<br>support@organicfarm.guide</p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">📞</span>
+                <h4>Phone</h4>
+                <p>+91 20 1234 5678<br>Mon–Sat, 9 AM – 5 PM IST</p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">🕐</span>
+                <h4>Response Time</h4>
+                <p>We reply to all messages<br>within 48 business hours</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

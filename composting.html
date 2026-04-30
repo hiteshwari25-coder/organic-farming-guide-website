@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composting Methods — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── COMPOSTING PAGE STYLES ── */
+
+        /* Each composting method card */
+        .comp-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .comp-card:hover {
+            box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+        }
+
+        /* Big number on left side of each card */
+        .comp-number {
+            font-family: 'Merriweather', serif;
+            font-size: 60px;
+            font-weight: 700;
+            color: #c0d8c5;
+            line-height: 1;
+            min-width: 70px;
+            flex-shrink: 0; /* prevents it from shrinking */
+        }
+
+        /* Right side content */
+        .comp-content { flex: 1; }
+        .comp-content h3 {
+            font-size: 22px;
+            color: #3a7d44;
+            margin-bottom: 6px;
+        }
+        .comp-content .intro-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Badges (duration + difficulty) */
+        .badge-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid;
+        }
+        .badge-time  { background-color: #fff8e1; color: #f57f17; border-color: #ffe082; }
+        .badge-easy  { background-color: #f0f7f1; color: #3a7d44; border-color: #a8cbb0; }
+        .badge-mod   { background-color: #fff3e0; color: #e65100; border-color: #ffb74d; }
+
+        /* Two-column grid inside the card */
+        .comp-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .comp-col h4 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        .comp-col ol, .comp-col ul {
+            padding-left: 18px;
+        }
+        .comp-col ol li, .comp-col ul li {
+            font-size: 13px;
+            color: #555;
+            padding: 3px 0;
+        }
+
+        /* Do's and Don'ts boxes */
+        .dd-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .dd-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .dd-do   { border-top: 4px solid #3a7d44; }
+        .dd-dont { border-top: 4px solid #f44336; }
+        .dd-box h3 { font-size: 16px; margin-bottom: 12px; }
+        .dd-box ul { list-style: none; padding: 0; }
+        .dd-box ul li { font-size: 13px; color: #555; padding: 5px 0; border-bottom: 1px solid #f5f5f5; }
+
+        @media (max-width: 700px) {
+            .comp-card    { flex-direction: column; gap: 10px; }
+            .comp-number  { font-size: 40px; }
+            .comp-columns { grid-template-columns: 1fr; }
+            .dd-grid      { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"        >Fertilizers</a></li>
+            <li><a href="composting.html"   class="active">Composting</a></li>
+            <li><a href="pest-control.html"       >Pest Control</a></li>
+            <li><a href="tips.html"               >Tips</a></li>
+            <li><a href="suggestion.html"         >Suggestion</a></li>
+            <li><a href="contact.html"            >Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <span class="tag">♻️ Composting Methods</span>
+    <h1>Turn Waste into Garden Gold</h1>
+    <p>Three proven methods to make rich compost, suitable for any farm size and experience level.</p>
+</div>
+
+
+<!-- METHOD CARDS SECTION -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">📋 Step-by-Step Methods</span>
+        <h2 class="section-heading">Three Ways to Compost</h2>
+        <p class="section-sub">Each method includes materials, steps, and time needed.</p>
+
+
+        <!-- METHOD 1: PIT COMPOSTING -->
+        <div class="comp-card fade-in">
+
+            <!-- Big number -->
+            <div class="comp-number">01</div>
+
+            <!-- Content -->
+            <div class="comp-content">
+                <h3>Pit Composting 🕳️</h3>
+                <p class="intro-text">
+                    Dig a pit underground and layer organic materials to decompose.
+                    Ideal for farms with space and warm climates. Easy to start.
+                </p>
+
+                <!-- Badges -->
+                <div class="badge-row">
+                    <span class="badge badge-time">⏱ 2–3 Months</span>
+                    <span class="badge badge-easy">🟢 Beginner Friendly</span>
+                    <span class="badge badge-time">📐 1m × 1m × 1m Pit</span>
+                </div>
+
+                <!-- Two columns: Steps + Materials -->
+                <div class="comp-columns">
+
+                    <div class="comp-col">
+                        <h4>Steps to Follow</h4>
+                        <ol>
+                            <li>Choose a shaded, well-drained spot</li>
+                            <li>Dig a pit 1m wide × 1m long × 1m deep</li>
+                            <li>Add 6-inch layer of green kitchen waste</li>
+                            <li>Add 1-inch thin layer of garden soil</li>
+                            <li>Add 6-inch layer of dry brown waste</li>
+                            <li>Repeat layers until pit is full</li>
+                            <li>Cover top with 2 inches of soil</li>
+                            <li>Water lightly to keep moist</li>
+                            <li>Turn contents once per month</li>
+                        </ol>
+                    </div>
+
+                    <div class="comp-col">
+                        <h4>Materials Needed</h4>
+                        <div class="tag-list">
+                            <span>Shovel</span>
+                            <span>Kitchen scraps</span>
+                            <span>Dry leaves</span>
+                            <span>Garden soil</span>
+                            <span>Straw</span>
+                            <span>Watering can</span>
+                        </div>
+
+                        <div class="tip-box" style="margin-top: 15px;">
+                            💡 <strong>Tip:</strong> Keep a 30:1 ratio of
+                            brown (carbon) to green (nitrogen) materials
+                            for fast, odour-free compost.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- End method 1 -->
+
+
+        <!-- METHOD 2: HEAP COMPOSTING -->
+        <div class="comp-card fade-in">
+            <div class="comp-number">02</div>
+            <div class="comp-content">
+                <h3>Heap Composting 🗻</h3>
+                <p class="intro-text">
+                    Build an above-ground pile of organic material. Great for
+                    larger amounts and easier to turn and monitor than a pit.
+                </p>
+                <div class="badge-row">
+                    <span class="badge badge-time">⏱ 1–2 Months</span>
+                    <span class="badge badge-mod">🟡 Moderate</span>
+                    <span class="badge badge-time">📏 3–5 Feet High</span>
+                </div>
+                <div class="comp-columns">
+                    <div class="comp-col">
+                        <h4>Steps to Follow</h4>
+                        <ol>
+                            <li>Pick a well-drained, slightly shaded spot</li>
+                            <li>Lay a 4-inch base of coarse material (twigs)</li>
+                            <li>Add 3–4 inches of green nitrogen-rich material</li>
+                            <li>Sprinkle a little finished compost or soil</li>
+                            <li>Add another layer of brown dry material</li>
+                            <li>Repeat layers to 3–5 feet height</li>
+                            <li>Water each layer as you build up</li>
+                            <li>Cover the pile with black plastic sheeting</li>
+                            <li>Turn every 2 weeks with a pitchfork</li>
+                        </ol>
+                    </div>
+                    <div class="comp-col">
+                        <h4>Materials Needed</h4>
+                        <div class="tag-list">
+                            <span>Pitchfork</span>
+                            <span>Straw or dry leaves</span>
+                            <span>Grass clippings</span>
+                            <span>Food scraps</span>
+                            <span>Cover sheeting</span>
+                            <span>Hose / watering can</span>
+                        </div>
+                        <div class="tip-box" style="margin-top: 15px;">
+                            💡 <strong>Best carbon sources:</strong> dry leaves,
+                            cardboard, straw. <strong>Best nitrogen sources:</strong>
+                            fresh grass, kitchen scraps, fresh manure.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End method 2 -->
+
+
+        <!-- METHOD 3: VERMICOMPOSTING -->
+        <div class="comp-card fade-in">
+            <div class="comp-number">03</div>
+            <div class="comp-content">
+                <h3>Vermicomposting 🪱</h3>
+                <p class="intro-text">
+                    Use red wiggler earthworms to turn kitchen waste into rich
+                    castings in just 3–4 weeks. Perfect for home gardens and
+                    small farms. Can be done indoors!
+                </p>
+                <div class="badge-row">
+                    <span class="badge badge-time">⏱ 3–4 Weeks</span>
+                    <span class="badge badge-easy">🟢 Easy at Home</span>
+                    <span class="badge badge-time">🌡 Keep at 15–25°C</span>
+                </div>
+                <div class="comp-columns">
+                    <div class="comp-col">
+                        <h4>Steps to Follow</h4>
+                        <ol>
+                            <li>Set up a ventilated plastic or wooden bin</li>
+                            <li>Add damp shredded newspaper as bedding</li>
+                            <li>Add 500g of red wiggler worms</li>
+                            <li>Add small amounts of kitchen scraps daily</li>
+                            <li>Bury food under the bedding each time</li>
+                            <li>Keep bin moist like a wrung-out sponge</li>
+                            <li>After 4 weeks, push material to one side</li>
+                            <li>Add fresh bedding to empty side — worms move</li>
+                            <li>Harvest castings from the worm-free side</li>
+                        </ol>
+                    </div>
+                    <div class="comp-col">
+                        <h4>Materials Needed</h4>
+                        <div class="tag-list">
+                            <span>Worm bin (30L+)</span>
+                            <span>Red wigglers</span>
+                            <span>Shredded newspaper</span>
+                            <span>Kitchen scraps</span>
+                            <span>Spray bottle</span>
+                        </div>
+                        <h4 style="margin-top: 14px;">Feed These ✅</h4>
+                        <ul>
+                            <li>Vegetable and fruit scraps</li>
+                            <li>Coffee grounds and filters</li>
+                            <li>Crushed eggshells</li>
+                        </ul>
+                        <h4 style="margin-top: 10px;">Avoid These 🚫</h4>
+                        <ul>
+                            <li>Meat, fish, or dairy</li>
+                            <li>Onion, garlic, citrus</li>
+                            <li>Oily or salty food</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End method 3 -->
+
+    </div>
+</section>
+
+
+<!-- DO'S AND DON'TS SECTION -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">📌 Composting Rules</span>
+        <h2 class="section-heading">Do's and Don'ts</h2>
+        <p class="section-sub">Follow these to get fast, odour-free, high-quality compost every time.</p>
+
+        <div class="dd-grid">
+
+            <!-- DO'S BOX -->
+            <div class="dd-box dd-do fade-in">
+                <h3>✅ Always Do This</h3>
+                <ul>
+                    <li>Keep pile moist like a wrung-out sponge</li>
+                    <li>Balance 1 part green to 3 parts brown material</li>
+                    <li>Chop or shred materials into small pieces</li>
+                    <li>Turn the pile regularly for oxygen</li>
+                    <li>Keep pile covered to retain heat</li>
+                    <li>Add garden soil as a microbial starter</li>
+                    <li>Use finished compost before it over-matures</li>
+                </ul>
+            </div>
+
+            <!-- DON'TS BOX -->
+            <div class="dd-box dd-dont fade-in">
+                <h3>🚫 Never Do This</h3>
+                <ul>
+                    <li>Add meat, fish, bones, or dairy products</li>
+                    <li>Include diseased plants or weed seeds</li>
+                    <li>Over-water the pile (becomes smelly)</li>
+                    <li>Add materials treated with pesticides</li>
+                    <li>Use dog or cat faeces (causes disease)</li>
+                    <li>Add oily or fatty food scraps</li>
+                    <li>Neglect for more than 4 weeks without turning</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

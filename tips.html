@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips & Best Practices — OrganicFarm Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── TIPS PAGE STYLES ── */
+
+        /* Two-column layout: tips on left, DYK on right */
+        .tips-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Each tip row */
+        .tip-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .tip-row:last-child { border-bottom: none; }
+
+        /* Big number on left */
+        .tip-number {
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c0d8c5;
+            min-width: 36px;
+            flex-shrink: 0;
+        }
+
+        .tip-text h4 { font-size: 15px; color: #3a7d44; margin-bottom: 5px; }
+        .tip-text p  { font-size: 13px; color: #666; }
+
+        /* ── DID YOU KNOW BOX ── */
+        .dyk-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            padding: 24px;
+            position: sticky;  /* stays in place when page scrolls */
+            top: 80px;         /* stays below the fixed navbar */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .dyk-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .dyk-header span { font-size: 26px; }
+        .dyk-header h3   { font-size: 18px; color: #3a7d44; }
+
+        /* Each fact paragraph — hidden by default, JS shows one at a time */
+        .dyk-fact {
+            display: none;       /* hidden */
+            font-size: 14px;
+            color: #555;
+            line-height: 1.75;
+            min-height: 90px;
+        }
+
+        /* The first fact starts visible */
+        .dyk-fact:first-child { display: block; }
+
+        /* Navigation buttons below the facts */
+        .dyk-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+        }
+
+        .dyk-btn {
+            background: none;
+            border: 2px solid #a8cbb0;
+            color: #3a7d44;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .dyk-btn:hover { background-color: #f0f7f1; }
+
+        .dyk-counter {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ── SEASONAL CALENDAR ── */
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        .season-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+        .season-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+        .season-card h3 { font-size: 15px; margin-bottom: 10px; }
+        .season-card ul { list-style: none; text-align: left; }
+        .season-card ul li { font-size: 12px; color: #666; padding: 4px 0; }
+
+        /* ── INTERACTIVE CHECKLIST ── */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .checklist-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .checklist-card h3 { font-size: 15px; margin-bottom: 14px; color: #3a7d44; }
+
+        /* Each checkbox item */
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        /* The checkbox box */
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border: 2px solid #a8cbb0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 12px;
+            color: transparent; /* checkmark hidden by default */
+        }
+
+        /* When checked class is added by JS */
+        .checkbox.checked {
+            background-color: #3a7d44;
+            border-color: #3a7d44;
+            color: white;
+        }
+
+        .check-label {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+            .tips-layout { grid-template-columns: 1fr; }
+            .dyk-box     { position: static; }
+            .season-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 500px) {
+            .season-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-logo">🌿 OrganicFarm</div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"              >Home</a></li>
+            <li><a href="fertilizers.html"        >Fertilizers</a></li>
+            <li><a href="composting.html"         >Composting</a></li>
+            <li><a href="pest-control.html"       >Pest Control</a></li>
+            <li><a href="tips.html"         class="active">Tips</a></li>
+            <li><a href="suggestion.html"         >Suggestion</a></li>
+            <li><a href="contact.html"            >Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeBtn"><span id="themeIcon">🌙</span></button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <span class="tag">💡 Tips &amp; Best Practices</span>
+    <h1>Wisdom from the Field</h1>
+    <p>Practical tips from experienced organic farmers and agronomists to help you grow better crops naturally.</p>
+</div>
+
+
+<!-- TIPS + DID YOU KNOW SECTION -->
+<section class="section">
+    <div class="container">
+
+        <div class="tips-layout">
+
+            <!-- LEFT: TIPS LIST -->
+            <div>
+                <span class="section-label">📋 Core Practices</span>
+                <h2 class="section-heading">Top 10 Organic Farming Tips</h2>
+
+                <!-- Each tip uses the same .tip-row structure -->
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">01</div>
+                    <div class="tip-text">
+                        <h4>Test your soil before every season</h4>
+                        <p>Knowing your soil's pH and nutrients lets you add only what is needed, saving money and preventing over-fertilization.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">02</div>
+                    <div class="tip-text">
+                        <h4>Water deeply, not frequently</h4>
+                        <p>Infrequent deep watering encourages deep roots, making plants more drought-resistant and reducing leaf fungal diseases.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">03</div>
+                    <div class="tip-text">
+                        <h4>Mulch every bare soil surface</h4>
+                        <p>A 3-inch layer of mulch reduces water evaporation by 50%, suppresses weeds, and feeds soil microbes as it decomposes.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">04</div>
+                    <div class="tip-text">
+                        <h4>Plant companion crops</h4>
+                        <p>Basil near tomatoes repels thrips. Marigolds protect vegetables from nematodes. Nasturtiums attract aphids away from crops.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">05</div>
+                    <div class="tip-text">
+                        <h4>Attract beneficial insects</h4>
+                        <p>Plant dill, sunflowers, and lavender to attract ladybugs and lacewings that naturally control pest populations for free.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">06</div>
+                    <div class="tip-text">
+                        <h4>Never leave soil bare</h4>
+                        <p>Bare soil loses moisture, erodes, and loses organic matter. Always use cover crops or mulch between growing seasons.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">07</div>
+                    <div class="tip-text">
+                        <h4>Compost continuously</h4>
+                        <p>Set up a year-round composting system. The more compost you produce, the less you spend on inputs and the better your soil gets.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">08</div>
+                    <div class="tip-text">
+                        <h4>Rotate crops every season</h4>
+                        <p>Moving crops between beds breaks pest life cycles and prevents nutrient depletion in any one spot of your farm.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">09</div>
+                    <div class="tip-text">
+                        <h4>Harvest rainwater for irrigation</h4>
+                        <p>Even a simple 200-litre tank provides significant water security during dry spells and reduces your water costs.</p>
+                    </div>
+                </div>
+
+                <div class="tip-row fade-in">
+                    <div class="tip-number">10</div>
+                    <div class="tip-text">
+                        <h4>Keep a farming journal</h4>
+                        <p>Record planting dates, weather, yields, and observations. Patterns emerge over seasons that help you improve year after year.</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- End tips list -->
+
+
+            <!-- RIGHT: DID YOU KNOW BOX -->
+            <!-- This is a sticky box that stays on screen while user scrolls -->
+            <div class="dyk-box fade-in">
+
+                <div class="dyk-header">
+                    <span>🌍</span>
+                    <h3>Did You Know?</h3>
+                </div>
+
+                <!-- All facts are in the container — JS shows one at a time -->
+                <div id="dykContainer">
+
+                    <!-- Each fact starts hidden (display:none in CSS)
+                         except the first one which has display:block -->
+                    <p class="dyk-fact">
+                        One teaspoon of healthy organic soil contains more
+                        living microorganisms than there are people on Earth!
+                        These tiny creatures are the foundation of all plant nutrition.
+                    </p>
+
+                    <p class="dyk-fact">
+                        Organic farms support up to <strong>50% more biodiversity</strong>
+                        of plants, insects, birds, and mammals compared to
+                        conventional farms of the same size.
+                    </p>
+
+                    <p class="dyk-fact">
+                        The average vegetable grown conventionally travels
+                        <strong>1,500 miles</strong> before reaching your plate.
+                        Home-grown organic food has zero food miles.
+                    </p>
+
+                    <p class="dyk-fact">
+                        Earthworms can process their own body weight in organic
+                        matter every single day, making them the most efficient
+                        natural composters on the planet.
+                    </p>
+
+                    <p class="dyk-fact">
+                        India has the <strong>largest number of certified organic farmers</strong>
+                        in the world — over 1.6 million producers — making it the
+                        global leader in organic farming.
+                    </p>
+
+                    <p class="dyk-fact">
+                        Neem trees produce over <strong>100 biologically active
+                        compounds</strong> that are effective against more than
+                        200 species of pest insects.
+                    </p>
+
+                </div>
+
+                <!-- Prev / Counter / Next controls -->
+                <div class="dyk-controls">
+                    <!-- onclick="changeFact(-1)" calls our JS function -->
+                    <button class="dyk-btn" onclick="changeFact(-1)">← Prev</button>
+                    <span class="dyk-counter" id="factCounter">1 / 6</span>
+                    <button class="dyk-btn" onclick="changeFact(1)">Next →</button>
+                </div>
+
+            </div>
+            <!-- End DYK box -->
+
+        </div>
+        <!-- End tips-layout -->
+
+    </div>
+</section>
+
+
+<!-- SEASONAL CALENDAR SECTION -->
+<section class="section-alt">
+    <div class="container">
+
+        <span class="section-label">📅 Seasonal Calendar</span>
+        <h2 class="section-heading">What to Do Each Season</h2>
+        <p class="section-sub">A quick reference for year-round organic farm tasks.</p>
+
+        <div class="season-grid fade-in">
+
+            <div class="season-card">
+                <span class="season-icon">🌸</span>
+                <h3>Spring</h3>
+                <ul>
+                    <li>✅ Prepare and test soil</li>
+                    <li>✅ Start seeds indoors</li>
+                    <li>✅ Apply compost to beds</li>
+                    <li>✅ Plant early crops</li>
+                    <li>✅ Set up new compost pile</li>
+                </ul>
+            </div>
+
+            <div class="season-card">
+                <span class="season-icon">☀️</span>
+                <h3>Summer</h3>
+                <ul>
+                    <li>✅ Mulch heavily</li>
+                    <li>✅ Water deeply at dawn</li>
+                    <li>✅ Monitor pests daily</li>
+                    <li>✅ Harvest regularly</li>
+                    <li>✅ Apply foliar sprays</li>
+                </ul>
+            </div>
+
+            <div class="season-card">
+                <span class="season-icon">🍂</span>
+                <h3>Autumn</h3>
+                <ul>
+                    <li>✅ Plant cover crops</li>
+                    <li>✅ Final harvest &amp; store</li>
+                    <li>✅ Add compost to beds</li>
+                    <li>✅ Collect fallen leaves</li>
+                    <li>✅ Review farm journal</li>
+                </ul>
+            </div>
+
+            <div class="season-card">
+                <span class="season-icon">❄️</span>
+                <h3>Winter</h3>
+                <ul>
+                    <li>✅ Plan next year's crops</li>
+                    <li>✅ Order seeds early</li>
+                    <li>✅ Turn compost pile</li>
+                    <li>✅ Repair tools &amp; beds</li>
+                    <li>✅ Read and learn</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- INTERACTIVE CHECKLIST SECTION -->
+<section class="section">
+    <div class="container">
+
+        <span class="section-label">✅ Daily &amp; Weekly Tasks</span>
+        <h2 class="section-heading">Farm Task Checklist</h2>
+        <p class="section-sub">Click each item to mark it as done. Great for tracking your daily farm routine!</p>
+
+        <div class="checklist-grid fade-in">
+
+            <!-- DAILY TASKS CARD -->
+            <div class="checklist-card">
+                <h3>☀️ Daily Tasks</h3>
+
+                <!-- Each item has a .checkbox div (click to toggle) and a label -->
+                <!-- onclick="checkItem(this)" calls our JS function -->
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Walk and observe crops for signs of stress or pests</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Check soil moisture in root zone</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Harvest mature vegetables to keep plant producing</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Add kitchen scraps to compost bin</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Write observations in your farm journal</span>
+                </div>
+
+            </div>
+
+
+            <!-- WEEKLY TASKS CARD -->
+            <div class="checklist-card">
+                <h3>📅 Weekly Tasks</h3>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Turn or aerate the compost pile</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Apply organic fertilizer or compost tea</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Hand-remove large pests like caterpillars</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Weed between crop rows before weeds flower</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Check and top up mulch layers</span>
+                </div>
+
+            </div>
+
+
+            <!-- MONTHLY TASKS CARD -->
+            <div class="checklist-card">
+                <h3>📆 Monthly Tasks</h3>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Apply a foliar spray (neem oil or compost tea)</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Review and update your crop rotation plan</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Dig a test hole to assess soil structure</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Count earthworms as a soil health indicator</span>
+                </div>
+
+                <div class="check-item">
+                    <div class="checkbox" onclick="checkItem(this)">✓</div>
+                    <span class="check-label">Review farm journal and plan next month</span>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- End checklist-grid -->
+
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
